@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ela — South Indian Kitchen — Homepage Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #18130A;
+    --surface: #221B10;
+    --surface-2: #2B2214;
+    --card: #F6EEDA;
+    --card-2: #ECE0C2;
+    --ink: #F3E9D2;
+    --ink-dim: #C0B394;
+    --ink-dark: #221B10;
+    --ink-dark-dim: #5E5230;
+    --accent: #A2311F;
+    --accent-soft: #C24B34;
+    --accent2: #5C7A3D;
+    --line: rgba(243,233,210,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Inter', sans-serif;-webkit-font-smoothing:antialiased;position:relative;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;
+    opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--accent);color:var(--ink);}
+  img{max-width:100%;display:block;filter:saturate(.94) contrast(1.05) brightness(.97) sepia(.04);}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Cormorant Garamond', serif;margin:0;font-weight:600;}
+  p{margin:0;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+  :focus-visible{outline:2px solid var(--accent-soft);outline-offset:3px;}
+  button{font-family:inherit;cursor:pointer;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- Veg / non-veg mark (FSSAI-style symbol) ---------- */
+  .diet-mark{
+    width:13px;height:13px;border:1.5px solid var(--accent2);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:2px;
+  }
+  .diet-mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent2);}
+  .diet-mark.nonveg{border-color:var(--accent);}
+  .diet-mark.nonveg::after{background:var(--accent);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    background:var(--surface);border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.04em;color:var(--ink-dim);
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:9px 0;}
+
+  /* ---------- Header / Mega menu ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(24,19,10,0.93);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond', serif;font-size:24px;font-style:italic;font-weight:600;color:var(--ink);}
+  .logo-mark{
+    width:32px;height:32px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, var(--accent2) 0 4px, var(--accent) 4px 60%, var(--ink-dark) 60% 100%);
+    border:1px solid var(--line);flex:none;
+  }
+  nav.primary{display:flex;gap:4px;font-size:14.5px;}
+  nav.primary > .menu-item{position:relative;}
+  nav.primary > .menu-item > button{
+    background:none;border:none;color:var(--ink);padding:12px 16px;font-size:14.5px;
+    display:flex;align-items:center;gap:6px;border-radius:4px;
+  }
+  nav.primary > .menu-item > button:hover{color:var(--accent2);}
+  nav.primary > .menu-item > button svg{width:10px;height:10px;transition:transform .2s;}
+  nav.primary > .menu-item:hover > button svg{transform:rotate(180deg);}
+
+  .mega{
+    position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(8px);
+    width:min(720px, 86vw);background:var(--card);color:var(--ink-dark);
+    border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.4);padding:26px;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:24px;
+    opacity:0;visibility:hidden;transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:60;
+  }
+  nav.primary > .menu-item:hover .mega,
+  nav.primary > .menu-item:focus-within .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+  .mega-links{display:flex;flex-direction:column;gap:2px;}
+  .mega-eyebrow{font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-dark-dim);text-transform:uppercase;margin-bottom:10px;}
+  .mega-links a{padding:9px 10px;border-radius:4px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;}
+  .mega-links a:hover{background:var(--card-2);color:var(--accent);}
+  .mega-links a span.count{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--ink-dark-dim);}
+  .mega-feature{border-radius:4px;overflow:hidden;background:var(--card-2);display:flex;flex-direction:column;}
+  .mega-feature img{height:110px;width:100%;object-fit:cover;}
+  .mega-feature .cap{padding:12px 14px;}
+  .mega-feature .cap .tag{font-family:'IBM Plex Mono', monospace;font-size:10.5px;color:var(--accent);letter-spacing:.06em;}
+  .mega-feature .cap .ti{font-family:'Cormorant Garamond', serif;font-size:17px;margin-top:4px;}
+
+  .nav-actions{display:flex;align-items:center;gap:14px;font-size:13px;}
+  .icon-btn{background:none;border:none;color:var(--ink);padding:6px;}
+  .btn-book{
+    font-size:13.5px;font-weight:500;padding:11px 20px;border-radius:3px;
+    background:var(--accent);color:var(--ink);border:1px solid var(--accent);
+  }
+  .btn-book:hover{background:var(--accent-soft);border-color:var(--accent-soft);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:60px 0 88px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.12em;color:var(--accent2);
+    text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent2);}
+  .hero h1{font-size:clamp(36px, 4.6vw, 58px);line-height:1.1;letter-spacing:-0.005em;max-width:12ch;}
+  .hero h1 em{color:var(--accent-soft);font-style:italic;}
+  .hero p.tagline{margin-top:22px;font-size:17px;line-height:1.65;color:var(--ink-dim);max-width:42ch;}
+  .hero-ctas{display:flex;gap:28px;margin-top:34px;align-items:center;}
+  .btn{
+    font-size:14.5px;font-weight:500;padding:14px 26px;border-radius:3px;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent);color:var(--ink);}
+  .btn-primary:hover{background:var(--accent-soft);}
+  .text-link{
+    font-size:14.5px;font-weight:500;color:var(--ink);padding-bottom:3px;
+    border-bottom:1px solid var(--ink-dim);display:inline-flex;align-items:center;gap:7px;
+  }
+  .text-link:hover{color:var(--accent2);border-color:var(--accent2);}
+
+  .ticket-badge{
+    position:absolute;top:-10px;left:330px;width:92px;height:92px;
+    border-radius:50%;border:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);
+    font-family:'IBM Plex Mono', monospace;font-size:8.5px;letter-spacing:.05em;
+    text-align:center;color:var(--ink-dim);line-height:1.5;z-index:3;
+  }
+
+  .hero-plate{position:relative;transform:translateX(10px);}
+  .hero-plate .frame{
+    border-radius:6px;overflow:hidden;aspect-ratio:4/4.6;
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+  }
+  .hero-plate .frame img{width:100%;height:100%;object-fit:cover;}
+  .hero-plate .tab{
+    position:absolute;left:-18px;bottom:34px;background:var(--card);color:var(--ink-dark);
+    padding:12px 18px;border-radius:0 4px 4px 0;box-shadow:0 10px 24px rgba(0,0,0,.35);
+    max-width:200px;display:flex;align-items:center;gap:8px;
+  }
+  .hero-plate .tab .k{font-family:'IBM Plex Mono', monospace;font-size:10px;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:4px;}
+  .hero-plate .tab .v{font-family:'Cormorant Garamond', serif;font-size:16px;font-style:italic;}
+
+  /* ---------- Section shell ---------- */
+  .section{padding:84px 0;}
+  .section.tight{padding:60px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(28px,3vw,40px);}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:.1em;color:var(--accent2);
+    text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .view-all{
+    font-family:'IBM Plex Mono', monospace;font-size:12.5px;color:var(--ink-dim);
+    display:inline-flex;align-items:center;gap:8px;padding-bottom:2px;border-bottom:1px solid var(--line);
+  }
+  .view-all:hover{color:var(--accent2);border-color:var(--accent2);}
+
+  /* ---------- Categories ---------- */
+  .sleeves{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+  .sleeve{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--surface);isolation:isolate;}
+  .sleeve:nth-child(2){aspect-ratio:4/5.6;margin-top:34px;}
+  .sleeve:nth-child(3){aspect-ratio:4/4.4;margin-top:8px;}
+  .sleeve img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .sleeve:hover img{transform:scale(1.06);}
+  .sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(24,19,10,0) 35%, rgba(24,19,10,.92) 100%);}
+  .sleeve-inner{position:absolute;left:0;right:0;bottom:0;padding:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;}
+  .sleeve-inner .num{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--accent2);display:block;margin-bottom:6px;}
+  .sleeve-inner h3{font-size:23px;color:var(--ink);font-style:italic;}
+  .sleeve-inner .go{
+    width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--ink-dark);
+    display:flex;align-items:center;justify-content:center;flex:none;transition:transform .2s ease;
+  }
+  .sleeve:hover .sleeve-inner .go{transform:rotate(45deg);}
+
+  /* ---------- Featured dishes: thali-bowl layout ---------- */
+  .thali{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:44px 36px;
+    position:relative;
+  }
+  .thali::before{
+    content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:6px;pointer-events:none;
+  }
+  .katori{display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .katori .bowl{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;
+    border:3px solid var(--card-2);box-shadow:0 0 0 1px var(--line), 0 14px 28px rgba(0,0,0,.4);
+    position:relative;
+  }
+  .katori .bowl img{width:100%;height:100%;object-fit:cover;}
+  .katori .name{font-family:'Cormorant Garamond', serif;font-style:italic;font-size:19px;margin-top:16px;}
+  .katori .name-row{display:flex;align-items:center;gap:7px;margin-top:16px;}
+  .katori .cat-no{font-family:'IBM Plex Mono', monospace;font-size:10.5px;color:var(--ink-dim);margin-top:6px;letter-spacing:.04em;}
+  .katori .price{font-family:'IBM Plex Mono', monospace;font-size:15px;color:var(--accent2);margin-top:8px;}
+  .katori .desc{font-size:12.5px;color:var(--ink-dim);margin-top:8px;line-height:1.5;max-width:22ch;}
+
+  /* ---------- SEO / kitchen notes ---------- */
+  .liner{background:var(--card);color:var(--ink-dark);border-radius:6px;}
+  .liner .grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:0;}
+  .liner .copy{padding:60px;}
+  .liner .copy .section-eyebrow{color:var(--accent);}
+  .liner h2{color:var(--ink-dark);font-size:clamp(26px,3vw,36px);max-width:16ch;margin-bottom:22px;font-style:italic;}
+  .liner p{color:var(--ink-dark-dim);line-height:1.75;font-size:15.5px;}
+  .liner .copy p::first-letter{
+    font-family:'Cormorant Garamond', serif;font-size:54px;font-weight:600;float:left;
+    line-height:.8;margin:8px 8px 0 0;color:var(--accent);
+  }
+  .liner .imgbox{position:relative;min-height:340px;}
+  .liner .imgbox img{width:100%;height:100%;object-fit:cover;border-radius:0 6px 6px 0;}
+  .liner .imgbox .stamp{
+    position:absolute;left:-1px;bottom:24px;background:var(--ink-dark);color:var(--card);
+    font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:.06em;padding:8px 14px;border-radius:0 20px 20px 0;
+  }
+
+  /* ---------- Promo banner ---------- */
+  .promo{
+    background:var(--accent2);border-radius:6px;padding:52px 60px;
+    display:flex;justify-content:space-between;align-items:center;gap:32px;color:var(--card);
+    position:relative;overflow:hidden;border:1px solid rgba(24,19,10,.12);
+  }
+  .promo .left .section-eyebrow{color:rgba(246,238,218,.75);}
+  .promo h2{color:var(--card);font-size:clamp(26px,3.4vw,38px);max-width:15ch;font-style:italic;}
+  .promo .btn-primary{background:var(--ink-dark);color:var(--card);}
+  .promo .btn-primary:hover{background:#332711;}
+  .promo .stamp-mark{
+    position:absolute;right:220px;top:50%;transform:translateY(-50%) rotate(-6deg);display:none;
+    width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(246,238,218,.5);
+    align-items:center;justify-content:center;flex-direction:column;
+    font-family:'IBM Plex Mono', monospace;font-size:8.5px;letter-spacing:.06em;
+    color:rgba(246,238,218,.85);text-align:center;line-height:1.4;
+  }
+  @media (min-width:1100px){ .promo .stamp-mark{display:flex;} }
+
+  /* ---------- Newsletter ---------- */
+  .newsletter{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:66px 0;}
+  .newsletter .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
+  .newsletter h2{font-size:clamp(24px,2.6vw,34px);max-width:15ch;font-style:italic;}
+  .newsletter p{color:var(--ink-dim);margin-top:10px;max-width:36ch;}
+  .nform{display:flex;gap:0;flex:none;}
+  .nform input{
+    background:var(--surface);border:1px solid var(--line);border-right:none;
+    padding:15px 18px;color:var(--ink);font-family:'Inter';font-size:14px;border-radius:3px 0 0 3px;width:280px;
+  }
+  .nform input::placeholder{color:var(--ink-dim);}
+  .nform button{
+    border-radius:0 3px 3px 0;padding:15px 26px;background:var(--accent);color:var(--ink);
+    border:1px solid var(--accent);font-size:14px;font-weight:500;
+  }
+  .nform button:hover{background:var(--accent-soft);border-color:var(--accent-soft);}
+
+  /* ---------- Footer ---------- */
+  footer.site{padding:60px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3, 1fr);gap:40px;padding-bottom:44px;border-bottom:1px solid var(--line);}
+  .footer-brand p{color:var(--ink-dim);font-size:14px;line-height:1.7;margin-top:14px;max-width:32ch;}
+  .footer-col h4{font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:16px;}
+  .footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:14px;color:var(--ink);}
+  .footer-col a:hover{color:var(--accent2);}
+  .socials{display:flex;gap:18px;margin-top:20px;}
+  .socials a{font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:.04em;padding-bottom:3px;border-bottom:1px solid var(--line);}
+  .socials a:hover{border-color:var(--accent2);color:var(--accent2);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--ink-dim);flex-wrap:wrap;gap:12px;}
+  .footer-bottom a{color:var(--ink-dim);}
+  .footer-bottom a:hover{color:var(--accent2);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    nav.primary{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-plate{order:-1;transform:none;}
+    .ticket-badge{display:none;}
+    .sleeves{grid-template-columns:1fr;}
+    .sleeve:nth-child(2), .sleeve:nth-child(3){margin-top:0;aspect-ratio:4/5;}
+    .thali{grid-template-columns:repeat(2,1fr);padding:32px 24px;}
+    .liner .grid{grid-template-columns:1fr;}
+    .liner .imgbox{min-height:220px;}
+    .liner .imgbox img{border-radius:0 0 6px 6px;}
+    .liner .copy{padding:36px;}
+    .promo{flex-direction:column;text-align:left;padding:36px 28px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .newsletter .wrap{flex-direction:column;align-items:flex-start;}
+    .nform{width:100%;}
+    .nform input{width:100%;}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    .thali{grid-template-columns:1fr 1fr;gap:20px;}
+    .katori .bowl{width:108px;height:108px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>OPEN DAILY, 7AM–10PM</span>
+    <span>FRESH IDLI &amp; DOSA BATTER, GROUND DAILY</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"></span> Ela</a>
+
+    <nav class="primary" aria-label="Primary">
+      <div class="menu-item">
+        <button aria-haspopup="true">Tiffin <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="mega">
+          <div class="mega-links">
+            <span class="mega-eyebrow">Tiffin &amp; Dosas</span>
+            <a href="#">Idli &amp; Vada <span class="count">6</span></a>
+            <a href="#">Dosa Varieties <span class="count">12</span></a>
+            <a href="#">Uttapam <span class="count">5</span></a>
+            <a href="#">Pongal &amp; Upma <span class="count">4</span></a>
+            <a href="#">Full Tiffin Menu <span class="count">27</span></a>
+          </div>
+          <div class="mega-feature">
+            <img src="https://picsum.photos/seed/dosa-menu/400/220" alt="Masala dosa">
+            <div class="cap">
+              <span class="tag">MOST LOVED</span>
+              <div class="ti">Ghee Roast Masala Dosa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button aria-haspopup="true">Meals <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="mega">
+          <div class="mega-links">
+            <span class="mega-eyebrow">Rice &amp; Curries</span>
+            <a href="#">Banana Leaf Meals <span class="count">3</span></a>
+            <a href="#">Biryani &amp; Rice <span class="count">9</span></a>
+            <a href="#">Kuzhambu &amp; Curry <span class="count">11</span></a>
+            <a href="#">Chettinad Specials <span class="count">7</span></a>
+            <a href="#">Full Meals Menu <span class="count">30+</span></a>
+          </div>
+          <div class="mega-feature">
+            <img src="https://picsum.photos/seed/banana-leaf-meal/400/220" alt="Banana leaf meal">
+            <div class="cap">
+              <span class="tag">SIGNATURE</span>
+              <div class="ti">Full Banana Leaf Meal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button aria-haspopup="true">Sweets &amp; Coffee <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="mega">
+          <div class="mega-links">
+            <span class="mega-eyebrow">Something Sweet</span>
+            <a href="#">Payasam <span class="count">4</span></a>
+            <a href="#">Mysore Pak &amp; Halwa <span class="count">6</span></a>
+            <a href="#">Filter Coffee <span class="count">3</span></a>
+            <a href="#">Buttermilk &amp; Lassi <span class="count">4</span></a>
+          </div>
+          <div class="mega-feature">
+            <img src="https://picsum.photos/seed/filter-coffee/400/220" alt="South Indian filter coffee">
+            <div class="cap">
+              <span class="tag">HOUSE SPECIAL</span>
+              <div class="ti">Degree Filter Coffee</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button aria-haspopup="true">Locations <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="mega">
+          <div class="mega-links">
+            <span class="mega-eyebrow">Find Us</span>
+            <a href="#">Vijayawada — MG Road <span class="count">Open now</span></a>
+            <a href="#">Vijayawada — Benz Circle <span class="count">Open now</span></a>
+            <a href="#">All Locations</a>
+          </div>
+          <div class="mega-feature">
+            <img src="https://picsum.photos/seed/south-indian-storefront/400/220" alt="Restaurant storefront">
+            <div class="cap">
+              <span class="tag">NEW</span>
+              <div class="ti">Benz Circle Branch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <a href="#" class="btn-book">Reserve a table</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">A family kitchen, since 1998</span>
+      <h1>Served hot, <em>straight</em> off the tawa.</h1>
+      <p class="tagline">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Batter ground fresh every morning, curries simmered slow, and filter coffee brewed the traditional way.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">View the menu</a>
+        <a href="#categories" class="text-link">Explore our kitchen →</a>
+      </div>
+    </div>
+
+    <span class="ticket-badge">BANANA<br>LEAF<br>MEALS</span>
+
+    <div class="hero-plate">
+      <div class="frame">
+        <img src="photos/1.webp" alt="South Indian thali meal">
+      </div>
+      <div class="tab">
+        <span class="diet-mark" aria-hidden="true"></span>
+        <div>
+          <span class="k">TODAY'S SPECIAL</span>
+          <span class="v">Ghee Roast Dosa, Chutney</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Explore the kitchen</span>
+        <h2>Three ways to eat.</h2>
+      </div>
+      <a href="#" class="view-all">View full menu →</a>
+    </div>
+
+    <div class="sleeves">
+      <a class="sleeve" href="#">
+        <img src="https://picsum.photos/seed/cat-tiffin/600/750" alt="Tiffin and dosa category">
+        <div class="sleeve-inner">
+          <div>
+            <span class="num">01 — Morning</span>
+            <h3>Tiffin &amp; Dosas</h3>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </a>
+      <a class="sleeve" href="#">
+        <img src="https://picsum.photos/seed/cat-meals/600/750" alt="Meals and rice category">
+        <div class="sleeve-inner">
+          <div>
+            <span class="num">02 — Wholesome</span>
+            <h3>Meals &amp; Rice</h3>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </a>
+      <a class="sleeve" href="#">
+        <img src="https://picsum.photos/seed/cat-sweets/600/750" alt="Sweets and coffee category">
+        <div class="sleeve-inner">
+          <div>
+            <span class="num">03 — Sweet</span>
+            <h3>Sweets &amp; Coffee</h3>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DISHES (thali / katori layout) -->
+<section class="section tight" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Today's thali</span>
+        <h2>Featured dishes</h2>
+      </div>
+      <a href="#" class="view-all">See full menu →</a>
+    </div>
+
+    <div class="thali">
+      <div class="katori">
+        <div class="bowl"><img src="https://picsum.photos/seed/dish-dosa/260/260" alt="Masala dosa"></div>
+        <div class="name-row">
+          <span class="diet-mark" aria-hidden="true"></span>
+          <span class="name">Masala Dosa</span>
+        </div>
+        <span class="cat-no">CAT. NO. EL-T01</span>
+        <span class="price">₹180</span>
+        <p class="desc">Lorem ipsum, potato masala, coconut chutney, sambar.</p>
+      </div>
+
+      <div class="katori">
+        <div class="bowl"><img src="https://picsum.photos/seed/dish-idli/260/260" alt="Idli sambar"></div>
+        <div class="name-row">
+          <span class="diet-mark" aria-hidden="true"></span>
+          <span class="name">Idli Sambar</span>
+        </div>
+        <span class="cat-no">CAT. NO. EL-T04</span>
+        <span class="price">₹120</span>
+        <p class="desc">Consectetur adipiscing, steamed rice cakes, lentil sambar.</p>
+      </div>
+
+      <div class="katori">
+        <div class="bowl"><img src="https://picsum.photos/seed/dish-chettinad/260/260" alt="Chettinad chicken curry"></div>
+        <div class="name-row">
+          <span class="diet-mark nonveg" aria-hidden="true"></span>
+          <span class="name">Chettinad Chicken</span>
+        </div>
+        <span class="cat-no">CAT. NO. EL-M07</span>
+        <span class="price">₹340</span>
+        <p class="desc">Sed do eiusmod, spiced curry, curry leaf, black pepper.</p>
+      </div>
+
+      <div class="katori">
+        <div class="bowl"><img src="https://picsum.photos/seed/dish-payasam/260/260" alt="Payasam dessert"></div>
+        <div class="name-row">
+          <span class="diet-mark" aria-hidden="true"></span>
+          <span class="name">Semiya Payasam</span>
+        </div>
+        <span class="cat-no">CAT. NO. EL-S02</span>
+        <span class="price">₹90</span>
+        <p class="desc">Ut enim ad minim, cardamom, cashew, roasted vermicelli.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO / KITCHEN NOTES -->
+<section class="section">
+  <div class="wrap">
+    <div class="liner">
+      <div class="grid">
+        <div class="copy">
+          <span class="section-eyebrow">From our kitchen</span>
+          <h2>What makes a banana-leaf meal different</h2>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.
+          </p>
+        </div>
+        <div class="imgbox">
+          <img src="https://picsum.photos/seed/kitchen-tawa/700/700" alt="Dosa being cooked on a tawa">
+          <span class="stamp">FIG. 01 — THE TAWA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="section tight">
+  <div class="wrap">
+    <div class="promo">
+      <div class="left">
+        <span class="section-eyebrow">Weekend special</span>
+        <h2>Sunday banana-leaf meals, unlimited servings.</h2>
+      </div>
+      <a href="#" class="btn btn-primary">Reserve a table</a>
+      <span class="stamp-mark">UNLIM<br>-ITED<br>SERVE</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="wrap">
+    <div>
+      <h2>Join our thali club.</h2>
+      <p>Lorem ipsum dolor sit amet — festival specials, new branches, and the occasional invite, once a month at most.</p>
+    </div>
+    <form class="nform" onsubmit="return false;">
+      <label for="newsletter-email" style="position:absolute;left:-9999px;">Email address</label>
+      <input id="newsletter-email" type="email" placeholder="you@email.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"></span> Ela</a>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. A family-run South Indian kitchen, three generations in.</p>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">X</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Tiffin &amp; Dosas</a></li>
+          <li><a href="#">Meals &amp; Rice</a></li>
+          <li><a href="#">Sweets &amp; Coffee</a></li>
+          <li><a href="#">Full Menu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#">Reservations</a></li>
+          <li><a href="#">Locations</a></li>
+          <li><a href="#">Hours</a></li>
+          <li><a href="#">Catering</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Ela South Indian Kitchen. All rights reserved.</span>
+      <span><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
